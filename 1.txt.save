@@ -1,0 +1,6 @@
+sudo docker run -it --rm     -v $(pwd):/root/wasmedge     wasmedge/wasmedge:latest
+cd root/wasmedge/build/
+ctest -V -R wasiTests
+cmake -DCMAKE_BUILD_TYPE=Release -DWASMEDGE_BUILD_TESTS=ON .. && make -j16
+
+https://wasmedge.org/docs/contribute/source/os/linux
