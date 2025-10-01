@@ -4,3 +4,9 @@ ctest -V -R wasiTests
 cmake -DCMAKE_BUILD_TYPE=Release -DWASMEDGE_BUILD_TESTS=ON .. && make -j16
 
 https://wasmedge.org/docs/contribute/source/os/linux
+
+
+add tests inside wasi.cpp to check if alignment checks work for the function "WasiSockSendToV1" in wasifunc.cpp correctly or not.
+Try to add the tests inside existing TEST suites where they should belong, if no such suites are found then only make a new test suite
+
+WasiPollOneoff
