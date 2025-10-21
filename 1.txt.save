@@ -10,3 +10,5 @@ add tests inside wasi.cpp to check if alignment checks work for the function "Wa
 Try to add the tests inside existing TEST suites where they should belong, if no such suites are found then only make a new test suite
 
 WasiPollOneoff
+WasiSockGetLocalAddrV1
+
