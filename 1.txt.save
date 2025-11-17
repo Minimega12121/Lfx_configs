@@ -5,6 +5,7 @@ cmake -DCMAKE_BUILD_TYPE=Release -DWASMEDGE_BUILD_TESTS=ON .. && make -j16
 
 https://wasmedge.org/docs/contribute/source/os/linux
 
+clang-format -i test/host/wasi/wasi.cpp
 
 add tests inside wasi.cpp to check if alignment checks work for the function "WasiSockSendToV1" in wasifunc.cpp correctly or not.
 Try to add the tests inside existing TEST suites where they should belong, if no such suites are found then only make a new test suite
@@ -12,3 +13,21 @@ Try to add the tests inside existing TEST suites where they should belong, if no
 WasiPollOneoff
 WasiSockGetLocalAddrV1
 
+
+(ptr%(alignof(type))) is equivanlent to (ptr & (alignof(type) - 1)) == 0
+
+to do
+(1) aligned aur misaligned ko sath mai lao (done)
+(2) expect kai piche hi likho comment (done)
+(3) WasiPollOneoff ka dekho (asking)
+(4) eof space (done)
+(5) empty line hatao aur daalo(done)
+
+
+remove 2* 3* for alignment case
+
+
+#define MISALIGNED_PTR(type) (alignof(type) - 1)
+#define ALIGNED_PTR(type, mult) (static_cast<uint32_t>(alignof(type) * (mult)))
+
+4441
